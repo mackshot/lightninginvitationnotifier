@@ -2,17 +2,21 @@
   "manifest_version": 2,
   "name": "Lightning Invitation Notifier (LIN)",
   "description": "This extension is an extension to Mozilla Lightning for Thunderbird. It shows a toast message and opens the invitations window when an invitation arrives.",
-  "version": "153.0",
+  "version": "161.0",
   "author": "Markus Pullmann (Mackshot) & Pixelboys_TM",
   "icons": {
-    "32" : "content/icon32x32.png"
+    "16": "content/icon16x16.png",
+    "32": "content/icon32x32.png",
+    "48": "content/icon48x48.png",
+    "96": "content/icon96x96.png",
+    "128": "content/icon128x128.png"
   },
   "default_locale": "en-US",
   "browser_specific_settings": {
     "gecko": {
       "id": "lightninginvitationnotifier@markus.pullmann",
       "strict_min_version": "78.0",
-      "strict_max_version": "153.*"
+      "strict_max_version": "161.*"
     }
   },
   "experiment_apis": {

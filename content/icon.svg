@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="10" y1="8" x2="112" y2="120" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1677E8"/>
+      <stop offset="1" stop-color="#0643A5"/>
+    </linearGradient>
+    <linearGradient id="sheet" x1="30" y1="29" x2="94" y2="98" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#EAF3FF"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="29" fill="url(#bg)"/>
+  <path d="M37 24a5 5 0 0 1 5 5v8a5 5 0 1 1-10 0v-8a5 5 0 0 1 5-5Zm54 0a5 5 0 0 1 5 5v8a5 5 0 1 1-10 0v-8a5 5 0 0 1 5-5Z" fill="#A9D6FF"/>
+  <rect x="24" y="34" width="80" height="70" rx="13" fill="url(#sheet)"/>
+  <path d="M24 47h80" stroke="#C9DDF7" stroke-width="2"/>
+  <rect x="36" y="57" width="11" height="11" rx="3" fill="#79B6F4"/>
+  <rect x="53" y="57" width="11" height="11" rx="3" fill="#B3D7FA"/>
+  <rect x="70" y="57" width="11" height="11" rx="3" fill="#B3D7FA"/>
+  <rect x="36" y="75" width="11" height="11" rx="3" fill="#B3D7FA"/>
+  <rect x="53" y="75" width="11" height="11" rx="3" fill="#1677E8"/>
+  <circle cx="87" cy="82" r="22" fill="#FF704F" stroke="#FFFFFF" stroke-width="4"/>
+  <path d="m88 66-11 17h8l-2 14 12-19h-8l1-12Z" fill="#FFFFFF"/>
+</svg>

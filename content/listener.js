@@ -1,25 +1,25 @@
 var LIN_dialogOpen = false;
 var LIN_state = "";
 
-window.setInterval(() => {
+var LIN_interval = window.setInterval(() => {
    var invitationPending = document.getElementById('calendar-invitations-panel') != null
       && !document.getElementById('calendar-invitations-panel').hidden
       && document.getElementById('calendar-invitations-label') != null
       && document.getElementById('calendar-invitations-label').value.length > 0;
 
    var update = function () {
-      LIN_state = document.getElementById('calendar-invitations-label').value;
+      LIN_state = document.getElementById('calendar-invitations-label')?.value || "";
       if (invitationPending) {
          LIN_popup(WL.extension.localeData.localizeMessage("lightninginvitationnotifier.invitations"), LIN_state);
-		   document.getElementById('status-lin').innerHTML = 'LIN: ' + LIN_state;
+         document.getElementById('status-lin-text').setAttribute('value', LIN_state);
       } else {
-         document.getElementById('status-lin').innerHTML = 'LIN';
+         document.getElementById('status-lin-text').removeAttribute('value');
 	  }
    };
 
    // first invitation!
    if (invitationPending && !LIN_dialogOpen) {
-      document.getElementById('calendar-invitations-panel').click();
+      document.getElementById('calendar-invitations-label').click();
       LIN_dialogOpen = true;
       update();
       return;
@@ -51,10 +51,11 @@ function LIN_popup(title, text) {
 
 
 function onLoad(activatedWhileWindowOpen) {
-   document.getElementById('status-bar').appendChild(window.MozXULElement.parseXULToFragment('<label id="status-lin" class="statusbarpanel">LIN</label>'));
+   document.getElementById('status-bar').appendChild(window.MozXULElement.parseXULToFragment('<hbox id="status-lin" class="statusbarpanel-hbox" align="center"><image src="chrome://lightninginvitationnotifier/content/icon16x16.png"/><label id="status-lin-text"/></hbox>'));
 }
 
 function onUnload(deactivatedWhileWindowOpen) {
+  window.clearInterval(LIN_interval);
   if (!deactivatedWhileWindowOpen) {
     return
   }
